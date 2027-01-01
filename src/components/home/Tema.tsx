@@ -15,12 +15,12 @@ function Tema() {
     <section id='tema' aria-labelledby='tema-titulo' className='bg-tinta text-papel'>
       <Container className='flex flex-col gap-12 py-14 sm:gap-20 sm:py-24'>
         <div className='flex flex-wrap items-center gap-10 sm:gap-16'>
-          <div className='flex min-w-0 flex-[1_1_480px] flex-col gap-6'>
+          <div className='flex min-w-0 flex-[1_1_360px] flex-col gap-6'>
             <p className='rotulo flex items-center gap-2 text-cinza'>
               <span className='block size-2 bg-edicao' />
               O tema · {edicao.ano}
             </p>
-            <h2 id='tema-titulo' className='titulo text-[48px] sm:text-[80px] leading-[0.9]'>
+            <h2 id='tema-titulo' className='titulo text-[48px] sm:text-[64px] lg:text-[80px]'>
               {edicao.tema}
             </h2>
             <p className='rotulo text-cinza'>{conceito.referencia}</p>
@@ -35,7 +35,7 @@ function Tema() {
               src={conceito.arte}
               alt={conceito.arteAlt ?? ''}
               sizes='(min-width: 1024px) 440px, 100vw'
-              className='w-full max-w-md min-w-0 flex-[1_1_320px] object-contain'
+              className='w-full max-w-md min-w-0 flex-[1_1_280px] object-contain'
             />
           )}
         </div>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import ClickAwayListener from 'react-click-away-listener';
 import { FiMenu, FiX } from 'react-icons/fi';
 import Wordmark from '@/components/ui/Wordmark';
@@ -20,13 +20,20 @@ function LinkAoVivo({ onClick }: { onClick?: () => void }) {
 }
 
 function Navbar() {
-  const pathname = usePathname();
+  // O site é exportado com barra no final (/live/), e os destinos do menu não têm.
+  const pathname = usePathname()?.replace(/(.)\/$/, '$1');
+  const botaoMenu = useRef<HTMLButtonElement>(null);
   const [aberto, setAberto] = useState(false);
   const fechar = () => setAberto(false);
+  const fecharComEsc = (evento: React.KeyboardEvent) => {
+    if (evento.key !== 'Escape' || !aberto) return;
+    fechar();
+    botaoMenu.current?.focus();
+  };
 
   return (
     <ClickAwayListener onClickAway={fechar}>
-      <header className='relative z-30 bg-tinta text-papel'>
+      <header onKeyDown={fecharComEsc} className='relative z-30 bg-tinta text-papel'>
         <div className='mx-auto flex w-full max-w-7xl items-center justify-between gap-5 px-4 py-3 sm:px-8 lg:py-5'>
           <Wordmark />
 
@@ -47,6 +54,7 @@ function Navbar() {
           </nav>
 
           <button
+            ref={botaoMenu}
             type='button'
             aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={aberto}

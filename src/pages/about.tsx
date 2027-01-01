@@ -7,7 +7,7 @@ import { site } from '@/content/site';
 
 function About() {
   return (
-    <AppLayout title='Sobre'>
+    <AppLayout title='Sobre' description={`Conheça a ${site.nome}, a ${site.nomeCompleto}, e o congresso que reúne a juventude todos os anos.`}>
       <CabecalhoPagina rotulo='Sobre nós' titulo={site.nome}>
         <p className='max-w-3xl text-lg leading-relaxed text-linha sm:text-xl'>{site.nomeCompleto}</p>
       </CabecalhoPagina>
@@ -33,7 +33,7 @@ function About() {
               amigos e familiares.
             </p>
             <div className='flex flex-wrap gap-3 pt-2'>
-              <Botao href='/live' variante='edicao'>
+              <Botao href='/#congresso' variante='edicao'>
                 Congresso {edicao.ano}
               </Botao>
               <Botao href={site.redes.instagram} variante='contorno'>

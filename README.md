@@ -8,7 +8,7 @@ Site oficial da UMADMEGO (União de Mocidade das Assembleias de Deus Missão em 
 | --- | --- |
 | `/` | Cartaz da edição atual, dados do congresso, o tema com a camiseta oficial, fotos em destaque, arquivo de edições e Instagram |
 | `/live` | Transmissão no YouTube, dados da edição atual e vídeos das edições anteriores |
-| `/photo` | Álbuns de fotos (abrem no Google Fotos) |
+| `/photo` | Álbuns de fotos por ano (abrem no Google Fotos) |
 | `/umadmidia` | Equipe de mídia e posts do Instagram |
 | `/about` | História da UMADMEGO |
 | `/contact` | Endereço, e-mail e redes sociais |
@@ -51,10 +51,10 @@ A identidade é neutra e permanente — **tinta, papel e uma cor por edição**:
 
 ## Como virar o ano
 
-1. Crie `src/assets/edicoes/<ano>/` com o cartaz, a arte do tema e a imagem de divulgação da camiseta.
+1. Crie `src/assets/edicoes/<ano>/` com o cartaz, a arte do tema, a imagem de divulgação da camiseta e a imagem de compartilhamento (`compartilhar.jpg`, JPG de 1200×630 — é a prévia do link no WhatsApp e nas redes).
 2. Em `src/content/edicao.ts`:
-   - mova a edição atual para o topo de `edicoesAnteriores` (com a playlist do YouTube, se houver);
-   - preencha `edicao` com os dados novos: ano, número, tema, datas, local, cor de destaque, cartaz, `conceito` (explicação do tema) e `loja` (camiseta).
+   - mova a edição atual para o topo de `edicoesAnteriores` (com a playlist do YouTube, se houver — sem playlist, a edição aponta para os álbuns daquele ano);
+   - preencha `edicao` com os dados novos: ano, número, tema, datas, entrada, local, cor de destaque, cartaz, `compartilhar`, `conceito` (explicação do tema) e `loja` (camiseta).
 3. A cor de destaque precisa ter contraste com texto branco (≥ 4,5:1).
 4. Atualize as fotos em destaque da home (`src/components/home/Destaques.tsx`) quando houver fotos da última edição.
 
@@ -64,8 +64,8 @@ Para esconder a seção do tema, apague `conceito`. Para esconder a camiseta, ap
 
 | O que | Onde |
 | --- | --- |
-| Menu, e-mail, endereço e redes sociais | `src/content/site.ts` |
-| Álbuns da página de fotos | `src/content/albuns.ts` |
+| Domínio, menu, e-mail, endereço e redes sociais | `src/content/site.ts` |
+| Álbuns da página de fotos (ano, título, link e capa com 1000px de largura) | `src/content/albuns.ts` |
 | Fotos em destaque da home | `src/components/home/Destaques.tsx` |
 | Texto da página Sobre | `src/pages/about.tsx` |
 | Posts do Instagram da Umadmídia | `src/components/umadmidia/FeedInstagram.tsx` |

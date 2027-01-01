@@ -6,7 +6,7 @@ import Botao from '@/components/ui/Botao';
 import { CabecalhoPagina, Container, TituloSecao } from '@/components/ui/Secao';
 import FeedInstagram from '@/components/umadmidia/FeedInstagram';
 import { site } from '@/content/site';
-import equipe from '@/assets/images/photo/equipe-umadmidia.png';
+import equipe from '@/assets/images/photo/equipe-umadmidia.jpg';
 
 const frentes = [
   { titulo: 'Fotos', texto: 'Cada culto registrado e publicado em álbuns.' },
@@ -17,7 +17,10 @@ const frentes = [
 
 function Umadmidia() {
   return (
-    <AppLayout title='Umadmídia'>
+    <AppLayout
+      title='Umadmídia'
+      description={`Conheça a Umadmídia, a equipe que registra em fotos e vídeos os congressos e eventos da ${site.nome}.`}
+    >
       <CabecalhoPagina rotulo='Equipe de mídia' titulo='Umadmídia'>
         <div>
           <Botao href={site.redes.umadmidia} variante='papel'>
@@ -54,7 +57,17 @@ function Umadmidia() {
 
       <section className='bg-areia'>
         <Container className='flex flex-col gap-10 py-12 sm:py-20'>
-          <TituloSecao rotulo='Instagram' titulo='Últimas publicações' />
+          <div className='flex flex-wrap items-end justify-between gap-5'>
+            <TituloSecao rotulo='Instagram' titulo='Nossos vídeos' />
+            <a
+              href={site.redes.umadmidia}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='border-b-2 border-tinta py-3 font-semibold hover:opacity-80'
+            >
+              Ver tudo no Instagram →
+            </a>
+          </div>
           <FeedInstagram />
         </Container>
       </section>

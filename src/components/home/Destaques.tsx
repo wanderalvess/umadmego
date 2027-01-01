@@ -19,7 +19,7 @@ function Destaques() {
     <section className='bg-areia'>
       <Container className='flex flex-col gap-8 py-12 sm:gap-10 sm:py-24'>
         <div className='flex flex-wrap items-end justify-between gap-5'>
-          <TituloSecao rotulo='Fotos' titulo='Destaques da última edição' />
+          <TituloSecao rotulo='Fotos' titulo='Momentos do congresso' />
           <Link href='/photo' className='border-b-2 border-tinta py-3 font-semibold hover:opacity-80'>
             Ver galeria completa →
           </Link>

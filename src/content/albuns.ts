@@ -1,3 +1,4 @@
+import type { StaticImageData } from 'next/image';
 import SabadoNoite2025 from '@/assets/images/photo/sabadonoite2025.jpg';
 import DomingoManha2025 from '@/assets/images/photo/domingomanha2025.jpg';
 import DomingoNoite2025 from '@/assets/images/photo/domingonoite2025.jpg';
@@ -26,156 +27,200 @@ import Meninasdefe2025 from '@/assets/images/photo/Meninasdefe2025.jpg';
 import NiverFabio from '@/assets/images/photo/niverFabio.jpeg';
 import Congresso2026 from '@/assets/images/photo/2026.jpg';
 
-const albuns = [
+export type Album = {
+  ano: number;
+  titulo: string;
+  link: string;
+  /** Capa do álbum (1000px de largura bastam; aparece cortada em 16:9). */
+  capa: StaticImageData;
+};
+
+/** Álbuns do Google Fotos. A página de fotos agrupa por ano, na ordem desta lista. */
+const albuns: Album[] = [
   {
-    day: 'Congresso 2026 - Sábado',
+    ano: 2026,
+    titulo: 'Congresso · Sábado',
     link: 'https://photos.app.goo.gl/Q8FgXwhznur7hK8r8',
-    preview: Congresso2026,
+    capa: Congresso2026,
   },
   {
-    day: 'Congresso 2026 - Domingo',
+    ano: 2026,
+    titulo: 'Congresso · Domingo',
     link: 'https://photos.app.goo.gl/8o1Vjp43N8rUvwtf9',
-    preview: Congresso2026,
+    capa: Congresso2026,
   },
   {
-    day: 'Congresso 2026 - Segunda',
+    ano: 2026,
+    titulo: 'Congresso · Segunda',
     link: 'https://photos.app.goo.gl/6aa6GwDekahX6RHb9',
-    preview: Congresso2026,
+    capa: Congresso2026,
   },
   {
-    day: 'Congresso 2026 - Terça',
+    ano: 2026,
+    titulo: 'Congresso · Terça',
     link: 'https://photos.app.goo.gl/dLgeCh9mzPWnidDy5',
-    preview: Congresso2026,
+    capa: Congresso2026,
   },
   {
-    day: 'Vigília 2026',
+    ano: 2026,
+    titulo: 'Vigília',
     link: 'https://photos.app.goo.gl/wHL6QNohEubwJC3Z6',
-    preview: Vigilia2026,
+    capa: Vigilia2026,
   },
   {
-    day: 'Meninas de Fé - 2025',
+    ano: 2025,
+    titulo: 'Meninas de Fé',
     link: 'https://photos.app.goo.gl/kNiEDWLYzrxQ1WJz8',
-    preview: Meninasdefe2025,
+    capa: Meninasdefe2025,
   },
   {
-    day: 'Pré Congresso - 2025',
+    ano: 2025,
+    titulo: 'Pré-congresso',
     link: 'https://photos.app.goo.gl/uP46b634Rn2GgwqV7',
-    preview: PreCongresso2025,
+    capa: PreCongresso2025,
   },
   {
-    day: 'Vigília - 2025',
+    ano: 2025,
+    titulo: 'Vigília',
     link: 'https://photos.app.goo.gl/5EsU7mLcdefMAP1H6',
-    preview: Vigilia2025,
+    capa: Vigilia2025,
   },
   {
-    day: 'Esquenta - 2025',
+    ano: 2025,
+    titulo: 'Esquenta',
     link: 'https://photos.app.goo.gl/bwTdEdA9H2y7HUuB7',
-    preview: Esquenta2025,
+    capa: Esquenta2025,
   },
   {
-    day: 'Congresso 2025 - Sábado - Noite',
+    ano: 2025,
+    titulo: 'Congresso · Sábado, noite',
     link: 'https://photos.app.goo.gl/TG8dm5jJjPHrnojB8',
-    preview: SabadoNoite2025,
+    capa: SabadoNoite2025,
   },
   {
-    day: 'Congresso 2025 - Domingo - Manhã',
+    ano: 2025,
+    titulo: 'Congresso · Domingo, manhã',
     link: 'https://photos.app.goo.gl/FhrR68EhQqGrgC2X6',
-    preview: DomingoManha2025,
+    capa: DomingoManha2025,
   },
   {
-    day: 'Congresso 2025 - Domingo - Noite',
+    ano: 2025,
+    titulo: 'Congresso · Domingo, noite',
     link: 'https://photos.app.goo.gl/Q7qmdoNSiHyGCgmn6',
-    preview: DomingoNoite2025,
+    capa: DomingoNoite2025,
   },
   {
-    day: 'Congresso 2025 - Segunda - Manhã',
+    ano: 2025,
+    titulo: 'Congresso · Segunda, manhã',
     link: 'https://photos.app.goo.gl/qLryXfdHTbKNzvBD8',
-    preview: SegundaManha2025,
+    capa: SegundaManha2025,
   },
   {
-    day: 'Congresso 2025 - Segunda - Noite',
+    ano: 2025,
+    titulo: 'Congresso · Segunda, noite',
     link: 'https://photos.app.goo.gl/mRmEwB6yhy6KVtwm6',
-    preview: SegundaNoite2025,
+    capa: SegundaNoite2025,
   },
   {
-    day: 'Congresso 2025 - Terça - Manhã',
+    ano: 2025,
+    titulo: 'Congresso · Terça, manhã',
     link: 'https://photos.app.goo.gl/FqXJVMJCXcvJHvwB9',
-    preview: TercaManha2025,
+    capa: TercaManha2025,
   },
   {
-    day: 'Congresso 2025 - Terça - Noite',
+    ano: 2025,
+    titulo: 'Congresso · Terça, noite',
     link: 'https://photos.app.goo.gl/kz8dD3sBu83npPsh8',
-    preview: TercaNoite2025,
+    capa: TercaNoite2025,
   },
   {
-    day: 'Aniversário Pastor Fábio - 2024',
+    ano: 2024,
+    titulo: 'Aniversário Pastor Fábio',
     link: 'https://photos.app.goo.gl/1gB5PNTkkc41MbrW8',
-    preview: NiverFabio,
+    capa: NiverFabio,
   },
   {
-    day: 'Esquenta - 2024',
+    ano: 2024,
+    titulo: 'Esquenta',
     link: 'https://photos.app.goo.gl/izWr3eVm19KcAkvL9',
-    preview: Esquenta2024,
+    capa: Esquenta2024,
   },
   {
-    day: 'Meninas de Fé - 2024',
+    ano: 2024,
+    titulo: 'Meninas de Fé',
     link: 'https://photos.app.goo.gl/QFt3jp9HQJPupAMq7',
-    preview: Meninasdefe2024,
+    capa: Meninasdefe2024,
   },
   {
-    day: 'Congresso Faina - 2024',
+    ano: 2024,
+    titulo: 'Congresso em Faina',
     link: 'https://photos.app.goo.gl/c3bN6XPTH9TaLajCA',
-    preview: Faina2024,
+    capa: Faina2024,
   },
   {
-    day: 'Congresso 2024 - Sábado - Noite',
+    ano: 2024,
+    titulo: 'Congresso · Sábado, noite',
     link: 'https://photos.app.goo.gl/RWtUFMcq3sTkWV4o6',
-    preview: SabadoNoite2024,
+    capa: SabadoNoite2024,
   },
   {
-    day: 'Congresso 2024 - Domingo - Manhã',
+    ano: 2024,
+    titulo: 'Congresso · Domingo, manhã',
     link: 'https://photos.app.goo.gl/9kbXsXg54VidQPoG7',
-    preview: DomingoManha2024,
+    capa: DomingoManha2024,
   },
   {
-    day: 'Congresso 2024 - Domingo - Noite',
+    ano: 2024,
+    titulo: 'Congresso · Domingo, noite',
     link: 'https://photos.app.goo.gl/tRpkUzQvevosJk7e6',
-    preview: DomingoNoite2024,
+    capa: DomingoNoite2024,
   },
   {
-    day: 'Congresso 2024 - Segunda - Noite',
+    ano: 2024,
+    titulo: 'Congresso · Segunda, noite',
     link: 'https://photos.app.goo.gl/bobHoXd7EHnzrpYv7',
-    preview: SegundaNoite2024,
+    capa: SegundaNoite2024,
   },
   {
-    day: 'Congresso 2024 - Terça - Manhã',
+    ano: 2024,
+    titulo: 'Congresso · Terça, manhã',
     link: 'https://photos.app.goo.gl/d2KqbwSYuUrZB9Cg9',
-    preview: TercaManha2024,
+    capa: TercaManha2024,
   },
   {
-    day: 'Congresso 2024 - Terça - Noite',
+    ano: 2024,
+    titulo: 'Congresso · Terça, noite',
     link: 'https://photos.app.goo.gl/ZFeVpTXJs6ggerFo6',
-    preview: TercaNoite2024,
+    capa: TercaNoite2024,
   },
   {
-    day: 'Clama - 2024',
+    ano: 2024,
+    titulo: 'Clama',
     link: 'https://photos.app.goo.gl/g5C9y3Vb9BiKJ1eFA',
-    preview: Clama2024,
+    capa: Clama2024,
   },
   {
-    day: 'Consagração - 2024',
+    ano: 2024,
+    titulo: 'Consagração',
     link: 'https://photos.app.goo.gl/1rXRd77zbKLJWWqs8',
-    preview: Consagracao2024,
+    capa: Consagracao2024,
   },
   {
-    day: 'Vigília - 2024',
+    ano: 2024,
+    titulo: 'Vigília',
     link: 'https://photos.app.goo.gl/aQAfgkwKxAMGsLrJ7',
-    preview: Vigilia2024,
+    capa: Vigilia2024,
   },
   {
-    day: 'Congresso 2023',
+    ano: 2023,
+    titulo: 'Congresso',
     link: 'https://photos.app.goo.gl/SomMJv6GLrXNFbsT8',
-    preview: Congresso2023,
+    capa: Congresso2023,
   },
 ];
-export default albuns;
+
+export type AnoDeAlbuns = { ano: number; albuns: Album[] };
+
+export const albunsPorAno: AnoDeAlbuns[] = [...new Set(albuns.map((album) => album.ano))]
+  .sort((a, b) => b - a)
+  .map((ano) => ({ ano, albuns: albuns.filter((album) => album.ano === ano) }));

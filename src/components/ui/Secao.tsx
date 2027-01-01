@@ -31,7 +31,7 @@ export function CabecalhoPagina({ rotulo, titulo, children }: { rotulo: string; 
     <header className='bg-tinta text-papel'>
       <Container className='flex flex-col gap-6 pt-12 pb-16 sm:pt-16 sm:pb-20'>
         <p className='rotulo text-cinza'>{rotulo}</p>
-        <h1 className='titulo text-[56px] sm:text-[96px] leading-[0.9]'>{titulo}</h1>
+        <h1 className='titulo text-[56px] sm:text-[96px]'>{titulo}</h1>
         {children}
       </Container>
     </header>

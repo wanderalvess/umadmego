@@ -11,7 +11,7 @@
   --color-tinta: #151413;
   --color-carvao: #0c0b0a;
   --color-grafite: #3a3734;
-  --color-pedra: #6e6a64;
+  --color-pedra: #69655f;
   --color-cinza: #b9b3a9;
   --color-fosco: #8f897f;
   --color-borda-escura: #2a2826;
@@ -31,8 +31,15 @@
     border-color: var(--color-gray-200, currentColor);
   }
 
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   body {
@@ -48,7 +55,9 @@
   font-weight: 800;
   font-stretch: 70%;
   text-transform: uppercase;
-  line-height: 0.95;
+  /* Abaixo de 1, os acentos (Ê, Ã, Ó) encostam na linha de cima. */
+  line-height: 1.05;
+  text-wrap: balance;
   letter-spacing: -0.01em;
 }
 

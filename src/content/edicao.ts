@@ -14,6 +14,9 @@ export type Edicao = {
   numero: string;
   tema: string;
   datas: string;
+  /** Primeiro e último dia (AAAA-MM-DD). Entre eles, o botão "Assistir ao vivo" ganha o sinal vermelho. */
+  inicio: string;
+  fim: string;
   status: string;
   entrada: string;
   local: { nome: string; endereco: string };
@@ -49,6 +52,8 @@ export const edicao: Edicao = {
   numero: '24º',
   tema: 'El Rói — O Deus que me vê',
   datas: '6 a 10 de fevereiro de 2027',
+  inicio: '2027-02-06',
+  fim: '2027-02-10',
   status: 'Próxima edição',
   entrada: 'Gratuita',
   local: {
@@ -99,11 +104,12 @@ export const edicoesAnteriores: EdicaoAnterior[] = [
   { ano: 2026, tema: 'Persistência' },
   {
     ano: 2025,
-    tema: 'Eis que cedo venho',
+    tema: 'Ele vem',
     playlist: 'https://www.youtube.com/embed/videoseries?list=PLtkZK7cmglg5KwTf3Mhwe-MgGbzJa6Fyi',
   },
   {
     ano: 2024,
+    tema: 'Tempo de romper',
     playlist: 'https://www.youtube.com/embed/videoseries?list=PLtkZK7cmglg72U_LEHRJdxbxaaCCvh_Vi',
   },
 ];

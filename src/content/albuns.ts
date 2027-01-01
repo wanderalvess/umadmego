@@ -25,7 +25,10 @@ import Vigilia2026 from '@/assets/images/photo/vigilia2026.jpg';
 import Esquenta2025 from '@/assets/images/photo/esquenta2025.jpg';
 import Meninasdefe2025 from '@/assets/images/photo/Meninasdefe2025.jpg';
 import NiverFabio from '@/assets/images/photo/niverFabio.jpeg';
-import Congresso2026 from '@/assets/images/photo/2026.jpg';
+import Sabado2026 from '@/assets/images/photo/congresso2026-sabado.jpg';
+import Domingo2026 from '@/assets/images/photo/congresso2026-domingo.jpg';
+import Segunda2026 from '@/assets/images/photo/congresso2026-segunda.jpg';
+import Terca2026 from '@/assets/images/photo/congresso2026-terca.jpg';
 
 export type Album = {
   ano: number;
@@ -41,25 +44,25 @@ const albuns: Album[] = [
     ano: 2026,
     titulo: 'Congresso · Sábado',
     link: 'https://photos.app.goo.gl/Q8FgXwhznur7hK8r8',
-    capa: Congresso2026,
+    capa: Sabado2026,
   },
   {
     ano: 2026,
     titulo: 'Congresso · Domingo',
     link: 'https://photos.app.goo.gl/8o1Vjp43N8rUvwtf9',
-    capa: Congresso2026,
+    capa: Domingo2026,
   },
   {
     ano: 2026,
     titulo: 'Congresso · Segunda',
     link: 'https://photos.app.goo.gl/6aa6GwDekahX6RHb9',
-    capa: Congresso2026,
+    capa: Segunda2026,
   },
   {
     ano: 2026,
     titulo: 'Congresso · Terça',
     link: 'https://photos.app.goo.gl/dLgeCh9mzPWnidDy5',
-    capa: Congresso2026,
+    capa: Terca2026,
   },
   {
     ano: 2026,

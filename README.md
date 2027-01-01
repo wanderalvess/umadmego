@@ -54,7 +54,7 @@ A identidade é neutra e permanente — **tinta, papel e uma cor por edição**:
 1. Crie `src/assets/edicoes/<ano>/` com o cartaz, a arte do tema, a imagem de divulgação da camiseta e a imagem de compartilhamento (`compartilhar.jpg`, JPG de 1200×630 — é a prévia do link no WhatsApp e nas redes).
 2. Em `src/content/edicao.ts`:
    - mova a edição atual para o topo de `edicoesAnteriores` (com a playlist do YouTube, se houver — sem playlist, a edição aponta para os álbuns daquele ano);
-   - preencha `edicao` com os dados novos: ano, número, tema, datas, entrada, local, cor de destaque, cartaz, `compartilhar`, `conceito` (explicação do tema) e `loja` (camiseta).
+   - preencha `edicao` com os dados novos: ano, número, tema, datas, `inicio` e `fim` (dias em que o botão "Assistir ao vivo" ganha o sinal vermelho), entrada, local, cor de destaque, cartaz, `compartilhar`, `conceito` (explicação do tema) e `loja` (camiseta).
 3. A cor de destaque precisa ter contraste com texto branco (≥ 4,5:1).
 4. Atualize as fotos em destaque da home (`src/components/home/Destaques.tsx`) quando houver fotos da última edição.
 

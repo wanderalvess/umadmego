@@ -5,7 +5,7 @@ import { Container } from '@/components/ui/Secao';
 
 const NotFoundPage = () => {
   return (
-    <AppLayout title='Página não encontrada'>
+    <AppLayout title='Página não encontrada' noIndex>
       <section>
         <Container className='flex min-h-[60vh] flex-col items-start justify-center gap-6 py-20'>
           <p className='rotulo text-pedra'>Erro 404</p>

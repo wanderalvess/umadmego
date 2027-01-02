@@ -1,4 +1,6 @@
 export const site = {
+  /** Endereço público do site, sem barra no final. Usado nas prévias de link e no Google. */
+  url: 'https://umadmego.com.br',
   nome: 'UMADMEGO',
   nomeCompleto: 'União de Mocidade das Assembleias de Deus Missão em Goiás',
   descricao:
@@ -12,6 +14,10 @@ export const site = {
     umadmidia: 'https://www.instagram.com/umadmidia',
   },
 };
+
+/** Link que abre um endereço no Google Maps. */
+export const linkMapa = (endereco: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`;
 
 export const navegacao = [
   { titulo: 'Início', destino: '/' },

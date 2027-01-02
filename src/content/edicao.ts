@@ -1,6 +1,7 @@
 import type { StaticImageData } from 'next/image';
 import cartaz2027 from '@/assets/edicoes/2027/cartaz.webp';
 import camiseta2027 from '@/assets/edicoes/2027/camiseta-divulgacao.webp';
+import compartilhar2027 from '@/assets/edicoes/2027/compartilhar.jpg';
 import arteTema2027 from '@/assets/edicoes/2027/arte-tema.webp';
 
 /**
@@ -13,13 +14,18 @@ export type Edicao = {
   numero: string;
   tema: string;
   datas: string;
-  datasCurtas: string;
+  /** Primeiro e último dia (AAAA-MM-DD). Entre eles, o botão "Assistir ao vivo" ganha o sinal vermelho. */
+  inicio: string;
+  fim: string;
   status: string;
+  entrada: string;
   local: { nome: string; endereco: string };
   /** Cor de destaque da edição. Precisa ter contraste com texto branco (≥ 4,5:1). */
   cor: string;
   cartaz: StaticImageData;
   cartazAlt: string;
+  /** Imagem da prévia do link no WhatsApp e nas redes (JPG 1200×630). Sem ela, vai o cartaz. */
+  compartilhar?: StaticImageData;
   /** Explicação do tema. Some do site quando não estiver definida. */
   conceito?: {
     referencia: string;
@@ -46,15 +52,18 @@ export const edicao: Edicao = {
   numero: '24º',
   tema: 'El Rói — O Deus que me vê',
   datas: '6 a 10 de fevereiro de 2027',
-  datasCurtas: '6 a 10 fev 2027',
+  inicio: '2027-02-06',
+  fim: '2027-02-10',
   status: 'Próxima edição',
+  entrada: 'Gratuita',
   local: {
-    nome: 'IEAD Missão — Sede',
+    nome: 'IEAD Missão\u00a0— Sede',
     endereco: 'Rua 208, nº 930, Setor Leste Vila Nova, Goiânia – GO',
   },
   cor: '#D42A20',
   cartaz: cartaz2027,
   cartazAlt: 'Cartaz do Congresso UMADMEGO 2027 — El Rói, o Deus que me vê — 6 a 10 de fevereiro de 2027',
+  compartilhar: compartilhar2027,
   conceito: {
     referencia: 'Gênesis 16.13-16',
     paragrafos: [
@@ -95,11 +104,12 @@ export const edicoesAnteriores: EdicaoAnterior[] = [
   { ano: 2026, tema: 'Persistência' },
   {
     ano: 2025,
-    tema: 'Eis que cedo venho',
+    tema: 'Ele vem',
     playlist: 'https://www.youtube.com/embed/videoseries?list=PLtkZK7cmglg5KwTf3Mhwe-MgGbzJa6Fyi',
   },
   {
     ano: 2024,
+    tema: 'Tempo de romper',
     playlist: 'https://www.youtube.com/embed/videoseries?list=PLtkZK7cmglg72U_LEHRJdxbxaaCCvh_Vi',
   },
 ];

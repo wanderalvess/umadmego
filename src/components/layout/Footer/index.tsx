@@ -26,7 +26,7 @@ function Footer() {
           <div className='flex flex-[1_1_280px] flex-col gap-2.5 text-[15px] leading-normal'>
             <p className='rotulo mb-2 text-xs! text-fosco'>Fale conosco</p>
             <p>{site.endereco}</p>
-            <a href={`mailto:${site.email}`} className='hover:text-papel'>
+            <a href={`mailto:${site.email}`} className='self-start py-1 hover:text-papel'>
               {site.email}
             </a>
             <div className='mt-2'>

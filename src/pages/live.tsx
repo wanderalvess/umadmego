@@ -5,13 +5,16 @@ import AppLayout from '@/components/layout/AppLayout';
 import Botao from '@/components/ui/Botao';
 import { CabecalhoPagina, Container, TituloSecao } from '@/components/ui/Secao';
 import { edicao, edicoesAnteriores } from '@/content/edicao';
-import { site } from '@/content/site';
+import { linkMapa, site } from '@/content/site';
 
 function Live() {
   const comVideos = edicoesAnteriores.filter((anterior) => anterior.playlist);
 
   return (
-    <AppLayout title='Ao vivo'>
+    <AppLayout
+      title='Ao vivo'
+      description={`Assista aos cultos do Congresso ${site.nome} no YouTube e reveja as edições anteriores.`}
+    >
       <CabecalhoPagina rotulo='Transmissões' titulo='Ao vivo'>
         <p className='max-w-2xl text-lg leading-relaxed text-linha'>
           Os cultos do congresso são transmitidos no canal da {site.nome} no YouTube.
@@ -30,9 +33,9 @@ function Live() {
             src={edicao.cartaz}
             alt={edicao.cartazAlt}
             sizes='(min-width: 1024px) 400px, 100vw'
-            className='aspect-[4/5] w-full max-w-sm object-cover'
+            className='aspect-[4/5] w-full max-w-sm object-cover sm:w-[280px] lg:w-96'
           />
-          <div className='flex min-w-0 flex-[1_1_400px] flex-col gap-5'>
+          <div className='flex min-w-0 flex-[1_1_360px] flex-col gap-5'>
             <p className='rotulo flex items-center gap-2 text-pedra'>
               <span className='block size-2 bg-edicao' />
               {edicao.status} · {edicao.numero} congresso
@@ -46,7 +49,16 @@ function Live() {
               <div className='flex flex-col gap-1'>
                 <dt className='rotulo text-pedra'>Local</dt>
                 <dd className='text-xl font-bold'>{edicao.local.nome}</dd>
-                <dd className='text-grafite'>{edicao.local.endereco}</dd>
+                <dd className='text-grafite'>
+                  <a
+                    href={linkMapa(edicao.local.endereco)}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='inline-block py-1 underline decoration-cinza underline-offset-4 hover:opacity-80'
+                  >
+                    {edicao.local.endereco}
+                  </a>
+                </dd>
               </div>
             </dl>
             <p className='text-lg leading-relaxed text-grafite'>
@@ -62,10 +74,10 @@ function Live() {
             <TituloSecao rotulo='Edições anteriores' titulo='Reveja os congressos' />
             <div className='grid gap-10 lg:grid-cols-2'>
               {comVideos.map((anterior) => (
-                <article key={anterior.ano} className='flex flex-col gap-4'>
+                <article key={anterior.ano} id={`congresso-${anterior.ano}`} className='flex scroll-mt-6 flex-col gap-4'>
                   <div className='flex items-baseline gap-4 border-t-2 border-tinta pt-4'>
-                    <span className='titulo text-[40px]'>{anterior.ano}</span>
-                    <span className='font-semibold text-grafite'>{anterior.tema ?? `Congresso ${anterior.ano}`}</span>
+                    <h3 className='titulo text-[40px]'>{anterior.ano}</h3>
+                    <p className='font-semibold text-grafite'>{anterior.tema ?? `Congresso ${anterior.ano}`}</p>
                   </div>
                   <iframe
                     src={anterior.playlist}

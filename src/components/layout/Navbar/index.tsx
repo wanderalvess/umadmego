@@ -1,32 +1,53 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ClickAwayListener from 'react-click-away-listener';
 import { FiMenu, FiX } from 'react-icons/fi';
 import Wordmark from '@/components/ui/Wordmark';
+import { edicao } from '@/content/edicao';
 import { navegacao } from '@/content/site';
 
+/** Verdadeiro nos dias do congresso, no horário de Goiás. Calculado no navegador, porque o site é estático. */
+function useDiasDeCongresso() {
+  const [emCongresso, setEmCongresso] = useState(false);
+  useEffect(() => {
+    const agora = Date.now();
+    setEmCongresso(
+      agora >= Date.parse(`${edicao.inicio}T00:00:00-03:00`) && agora <= Date.parse(`${edicao.fim}T23:59:59-03:00`),
+    );
+  }, []);
+  return emCongresso;
+}
+
 function LinkAoVivo({ onClick }: { onClick?: () => void }) {
+  const emCongresso = useDiasDeCongresso();
   return (
     <Link
       href='/live'
       onClick={onClick}
       className='inline-flex min-h-11 items-center justify-center gap-2 bg-papel px-4 py-3 font-semibold text-tinta hover:opacity-85'
     >
-      <span className='block size-2 rounded-full bg-edicao' />
+      {emCongresso && <span className='block size-2 rounded-full bg-edicao' />}
       Assistir ao vivo
     </Link>
   );
 }
 
 function Navbar() {
-  const pathname = usePathname();
+  // O site é exportado com barra no final (/live/), e os destinos do menu não têm.
+  const pathname = usePathname()?.replace(/(.)\/$/, '$1');
+  const botaoMenu = useRef<HTMLButtonElement>(null);
   const [aberto, setAberto] = useState(false);
   const fechar = () => setAberto(false);
+  const fecharComEsc = (evento: React.KeyboardEvent) => {
+    if (evento.key !== 'Escape' || !aberto) return;
+    fechar();
+    botaoMenu.current?.focus();
+  };
 
   return (
     <ClickAwayListener onClickAway={fechar}>
-      <header className='relative z-30 bg-tinta text-papel'>
+      <header onKeyDown={fecharComEsc} className='relative z-30 bg-tinta text-papel'>
         <div className='mx-auto flex w-full max-w-7xl items-center justify-between gap-5 px-4 py-3 sm:px-8 lg:py-5'>
           <Wordmark />
 
@@ -47,6 +68,7 @@ function Navbar() {
           </nav>
 
           <button
+            ref={botaoMenu}
             type='button'
             aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={aberto}
